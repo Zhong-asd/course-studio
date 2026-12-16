@@ -8,7 +8,7 @@ Course Studio 面向学习 Python 入门课程的学生。你可以用自己的�
 
 - 开发与测试使用 **Python 3.13**；代码要求 **Python 3.10 或更高版本**。其他版本尚未逐一验证。
 - 第三方依赖：Flask，版本固定为 `3.1.3`。其余项目代码使用 Python 标准库。
-- 以下命令均在本 README 所在的 `project/` 目录运行。
+- 以下命令均在本 README 所在的仓库根目录运行。
 
 安装依赖：
 
@@ -52,7 +52,7 @@ python app.py
 
 ## 可选：配置 DeepSeek 并体验 AI 功能
 
-1. 首次配置时，在 `project/` 中复制 `.env.example` 为 `.env`。以下 PowerShell 命令会保留已有的配置文件。
+1. 首次配置时，在仓库根目录中复制 `.env.example` 为 `.env`。以下 PowerShell 命令会保留已有的配置文件。
 
    ```powershell
    if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
@@ -106,7 +106,7 @@ Final Project 50%
 
 ## 测试与对比
 
-在 `project/` 目录执行：
+在仓库根目录执行：
 
 ```bash
 python -m unittest discover -s tests -v

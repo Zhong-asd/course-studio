@@ -1,0 +1,175 @@
+{
+  "course": "CPS4150-part2",
+  "started": "2026-12-16T07:12:37.616818+00:00",
+  "model_config": "deepseek-chat",
+  "sha256": "101d117f99da2a8c7766a7c77ff6634711f24e5f37498fb123e1e9d885d5dd36",
+  "raw_candidates": [
+    {
+      "title": "特殊算术运算",
+      "source": "Special Arithmetic Operations"
+    },
+    {
+      "title": "条件码",
+      "source": "Condition Codes"
+    },
+    {
+      "title": "访问条件码",
+      "source": "Accessing the Condition Codes"
+    },
+    {
+      "title": "跳转指令",
+      "source": "Jump Instructions"
+    },
+    {
+      "title": "跳转指令编码",
+      "source": "Jump Instruction Encodings"
+    },
+    {
+      "title": "使用条件控制实现条件分支",
+      "source": "Implementing Conditional Branches with Conditional Control"
+    },
+    {
+      "title": "使用条件传送实现条件分支",
+      "source": "Implementing Conditional Branches with Conditional Moves"
+    },
+    {
+      "title": "循环",
+      "source": "Loops"
+    },
+    {
+      "title": "switch语句",
+      "source": "Switch Statements"
+    },
+    {
+      "title": "过程",
+      "source": "Procedures"
+    },
+    {
+      "title": "运行时栈",
+      "source": "The Run-Time Stack"
+    },
+    {
+      "title": "控制转移",
+      "source": "Control Transfer"
+    },
+    {
+      "title": "数据传送",
+      "source": "Data Transfer"
+    },
+    {
+      "title": "栈上的局部存储",
+      "source": "Local Storage on the Stack"
+    },
+    {
+      "title": "寄存器中的局部存储",
+      "source": "Local Storage in Registers"
+    },
+    {
+      "title": "递归过程",
+      "source": "Recursive Procedures"
+    },
+    {
+      "title": "数组分配与访问",
+      "source": "Array Allocation and Access"
+    },
+    {
+      "title": "指针算术",
+      "source": "Pointer Arithmetic"
+    },
+    {
+      "title": "嵌套数组",
+      "source": "Nested Arrays"
+    },
+    {
+      "title": "异构数据结构",
+      "source": "Heterogeneous Data Structures"
+    }
+  ],
+  "seconds": 1.489,
+  "status": 200,
+  "output": {
+    "rejected": 0,
+    "topics": [
+      {
+        "source": "Special Arithmetic Operations",
+        "title": "特殊算术运算"
+      },
+      {
+        "source": "Condition Codes",
+        "title": "条件码"
+      },
+      {
+        "source": "Accessing the Condition Codes",
+        "title": "访问条件码"
+      },
+      {
+        "source": "Jump Instructions",
+        "title": "跳转指令"
+      },
+      {
+        "source": "Jump Instruction Encodings",
+        "title": "跳转指令编码"
+      },
+      {
+        "source": "Implementing Conditional Branches with Conditional Control",
+        "title": "使用条件控制实现条件分支"
+      },
+      {
+        "source": "Implementing Conditional Branches with Conditional Moves",
+        "title": "使用条件传送实现条件分支"
+      },
+      {
+        "source": "Loops",
+        "title": "循环"
+      },
+      {
+        "source": "Switch Statements",
+        "title": "switch语句"
+      },
+      {
+        "source": "Procedures",
+        "title": "过程"
+      },
+      {
+        "source": "The Run-Time Stack",
+        "title": "运行时栈"
+      },
+      {
+        "source": "Control Transfer",
+        "title": "控制转移"
+      },
+      {
+        "source": "Data Transfer",
+        "title": "数据传送"
+      },
+      {
+        "source": "Local Storage on the Stack",
+        "title": "栈上的局部存储"
+      },
+      {
+        "source": "Local Storage in Registers",
+        "title": "寄存器中的局部存储"
+      },
+      {
+        "source": "Recursive Procedures",
+        "title": "递归过程"
+      },
+      {
+        "source": "Array Allocation and Access",
+        "title": "数组分配与访问"
+      },
+      {
+        "source": "Pointer Arithmetic",
+        "title": "指针算术"
+      },
+      {
+        "source": "Nested Arrays",
+        "title": "嵌套数组"
+      },
+      {
+        "source": "Heterogeneous Data Structures",
+        "title": "异构数据结构"
+      }
+    ]
+  }
+}

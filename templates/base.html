@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Course Studio{% endblock %} · 课程学习助手</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">CS</span><span>COURSE STUDIO<small>学习工作台</small></span></a>
+  <nav aria-label="主导航">
+    <a href="/" data-page="studio"{% if active_page == 'studio' %} aria-current="page"{% endif %}>课程讲解</a>
+    <a href="/lab" data-page="lab"{% if active_page == 'lab' %} aria-current="page"{% endif %}>交互实验室</a>
+    <a href="/history" data-page="history"{% if active_page == 'history' %} aria-current="page"{% endif %}>历史课堂</a>
+  </nav>
+  <span class="tag ai-pill" id="ai-status" data-state="pending">正在检查 AI 配置…</span>
+</div></header><main>
+{% block content %}{% endblock %}
+<footer class="note">课堂与小测记录保存在本机 data/lessons.json，最多保留 30 堂，重启后保留。AI 内容及答案仍需结合课件核对。项目参考 OpenMAIC 的“主题 → 讲解 → 交互 → 测验”思路，使用本项目 Python 模块实现。</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function node(tag, text, className) { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; return el; }
+async function requestJson(url, options) {
+  let response;
+  try { response = await fetch(url, options); }
+  catch { throw new Error('无法连接 Flask 后端，请检查启动终端是否仍在运行。'); }
+  const result = await response.json().catch(() => { throw new Error('服务器返回异常，请查看 Flask 终端。'); });
+  if (!response.ok) throw new Error(result.error || '请求失败');
+  return result;
+}
+const post = (url, data) => requestJson(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+const get = url => requestJson(url);
+async function action(button, status, run) {
+  $(button).disabled = true; $(status).classList.remove('error'); $(status).textContent = '处理中，请稍候…';
+  try { await run(); $(status).textContent = '完成。'; }
+  catch (error) { $(status).textContent = error.message; $(status).classList.add('error'); }
+  finally { $(button).disabled = false; }
+}
+async function downloadLesson(id) {
+  const result = await get('/api/learn/lessons/' + encodeURIComponent(id) + '/export');
+  const url = URL.createObjectURL(new Blob([result.markdown], {type:'text/markdown;charset=utf-8'}));
+  const link = document.createElement('a'); link.href = url; link.download = result.filename;
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+get('/api/ai/status').then(data=>{$('ai-status').textContent=data.configured?'密钥已配置 · 连通性待验证':'未配置 AI · 可体验示例'; $('ai-status').dataset.state=data.configured?'ready':'pending';}).catch(()=>{$('ai-status').textContent='后端未连接'; $('ai-status').dataset.state='error';});
+</script>
+{% block scripts %}{% endblock %}
+</body></html>

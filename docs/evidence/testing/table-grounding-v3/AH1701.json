@@ -1,0 +1,119 @@
+{
+  "course": "AH1701",
+  "started": "2026-12-16T07:12:36.048400+00:00",
+  "model_config": "deepseek-chat",
+  "sha256": "9e7b87f3b7b40eaf063560acd0574079c69de63ff8b3c746a5e621d567368c7c",
+  "raw_candidates": [
+    {
+      "title": "文艺复兴早期",
+      "source": "The Early Renaissance  chapter 21-22"
+    },
+    {
+      "title": "文艺复兴盛期与风格主义",
+      "source": "The High Renaissance / Mannerism  22-23"
+    },
+    {
+      "title": "巴洛克",
+      "source": "Baroque  24-25"
+    },
+    {
+      "title": "欧洲殖民美洲",
+      "source": "Europe Colonizes The Americas"
+    },
+    {
+      "title": "巴洛克—洛可可",
+      "source": "Baroque - Rococo  25-26"
+    },
+    {
+      "title": "19世纪：摄影等",
+      "source": "The 19th Century: Photography Etc.  chapter 27"
+    },
+    {
+      "title": "画廊/博物馆参观周",
+      "source": "GALLERY/MUSEUM WEEK"
+    },
+    {
+      "title": "历史前卫艺术导论",
+      "source": "The Historical ÀvantGarde:Introduction"
+    },
+    {
+      "title": "历史前卫艺术",
+      "source": "The Historical Avant-Garde  chapter 28"
+    },
+    {
+      "title": "现代主义",
+      "source": "Modernism  chapter 29-30"
+    },
+    {
+      "title": "当代艺术项目导论",
+      "source": "Introduction to Contemporary Art Project"
+    },
+    {
+      "title": "激浪派",
+      "source": "Fluxus"
+    },
+    {
+      "title": "现代/后现代",
+      "source": "Modern/ Post-Modern"
+    }
+  ],
+  "seconds": 1.566,
+  "status": 200,
+  "output": {
+    "rejected": 0,
+    "topics": [
+      {
+        "source": "The Early Renaissance  chapter 21-22",
+        "title": "文艺复兴早期"
+      },
+      {
+        "source": "The High Renaissance / Mannerism  22-23",
+        "title": "文艺复兴盛期与风格主义"
+      },
+      {
+        "source": "Baroque  24-25",
+        "title": "巴洛克"
+      },
+      {
+        "source": "Europe Colonizes The Americas",
+        "title": "欧洲殖民美洲"
+      },
+      {
+        "source": "Baroque - Rococo  25-26",
+        "title": "巴洛克—洛可可"
+      },
+      {
+        "source": "The 19th Century: Photography Etc.  chapter 27",
+        "title": "19世纪：摄影等"
+      },
+      {
+        "source": "GALLERY/MUSEUM WEEK",
+        "title": "画廊/博物馆参观周"
+      },
+      {
+        "source": "The Historical ÀvantGarde:Introduction",
+        "title": "历史前卫艺术导论"
+      },
+      {
+        "source": "The Historical Avant-Garde  chapter 28",
+        "title": "历史前卫艺术"
+      },
+      {
+        "source": "Modernism  chapter 29-30",
+        "title": "现代主义"
+      },
+      {
+        "source": "Introduction to Contemporary Art Project",
+        "title": "当代艺术项目导论"
+      },
+      {
+        "source": "Fluxus",
+        "title": "激浪派"
+      },
+      {
+        "source": "Modern/ Post-Modern",
+        "title": "现代/后现代"
+      }
+    ]
+  }
+}

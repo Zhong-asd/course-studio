@@ -1,0 +1,135 @@
+{
+  "course": "CPS3320",
+  "started": "2026-12-16T07:00:00.322300+00:00",
+  "model_config": "deepseek-chat",
+  "sha256": "e57522df72b0833ffac9abfddfc76f20cb5409f1ab4f7dd8c956a62eb25e3157",
+  "raw_candidates": [
+    {
+      "title": "计算机与编程导论",
+      "source": "Chapter 1 Introduction toComputes andProgramming"
+    },
+    {
+      "title": "变量、数据类型与字符串",
+      "source": "Chapter 2 Variables, Data Types, and Strings"
+    },
+    {
+      "title": "列表、文件与循环",
+      "source": "Chapter 3 Lists, Files, and Loops"
+    },
+    {
+      "title": "条件语句与筛选",
+      "source": "Chapter 4 Conditional Statements and Filtering"
+    },
+    {
+      "title": "字典与频率分析",
+      "source": "Chapter 5 Dictionaries and Frequency Analysis"
+    },
+    {
+      "title": "函数：入门",
+      "source": "Chapter 6 Functions:Introduction"
+    },
+    {
+      "title": "函数：进阶主题",
+      "source": "Chapter 6 AdvancedTopics"
+    },
+    {
+      "title": "综合分析：游戏市场数据",
+      "source": "Chapter 7 IntegratedAnalysis: GameMarket Data"
+    },
+    {
+      "title": "Steam 字符串清洗",
+      "source": "Chapter 8Steam StringCleaning"
+    },
+    {
+      "title": "按年份切片与汇总",
+      "source": "Chapter 9 YearSlicing andSummaries"
+    },
+    {
+      "title": "贪吃蛇游戏与面向对象编程",
+      "source": "Chapter 10 SnakeGame and Object-OrientedProgramming"
+    },
+    {
+      "title": "模块与日期/时间",
+      "source": "Chapter 11 Modulesand Date/Time"
+    },
+    {
+      "title": "私有模型部署与服务",
+      "source": "Chapter 12 PrivateModel Deploymentand Serving"
+    },
+    {
+      "title": "LangGraph 状态图与智能体架构",
+      "source": "Chapter 13 LangGraph State Graphs and Agent Architecture"
+    },
+    {
+      "title": "OpenClaw 运行时与 Pydantic 结构化提示",
+      "source": "Chapter 14 OpenClaw Runtime and Pydantic Structured Prompts"
+    },
+    {
+      "title": "项目展示与演示",
+      "source": "Project Presentation and Demonstration"
+    },
+    {
+      "title": "Python 环境、解释器与第一个程序（基本输入输出）",
+      "source": "Lab1: Pythonenvironment,interpreter, firstprogram, basicinput/output"
+    }
+  ],
+  "seconds": 1.881,
+  "status": 200,
+  "output": {
+    "rejected": 4,
+    "topics": [
+      {
+        "source": "Chapter 1 Introduction toComputes andProgramming",
+        "title": "计算机与编程导论"
+      },
+      {
+        "source": "Chapter 2 Variables, Data Types, and Strings",
+        "title": "变量、数据类型与字符串"
+      },
+      {
+        "source": "Chapter 6 Functions:Introduction",
+        "title": "函数：入门"
+      },
+      {
+        "source": "Chapter 6 AdvancedTopics",
+        "title": "函数：进阶主题"
+      },
+      {
+        "source": "Chapter 7 IntegratedAnalysis: GameMarket Data",
+        "title": "综合分析：游戏市场数据"
+      },
+      {
+        "source": "Chapter 8Steam StringCleaning",
+        "title": "Steam 字符串清洗"
+      },
+      {
+        "source": "Chapter 9 YearSlicing andSummaries",
+        "title": "按年份切片与汇总"
+      },
+      {
+        "source": "Chapter 10 SnakeGame and Object-OrientedProgramming",
+        "title": "贪吃蛇游戏与面向对象编程"
+      },
+      {
+        "source": "Chapter 11 Modulesand Date/Time",
+        "title": "模块与日期/时间"
+      },
+      {
+        "source": "Chapter 12 PrivateModel Deploymentand Serving",
+        "title": "私有模型部署与服务"
+      },
+      {
+        "source": "Chapter 13 LangGraph State Graphs and Agent Architecture",
+        "title": "LangGraph 状态图与智能体架构"
+      },
+      {
+        "source": "Chapter 14 OpenClaw Runtime and Pydantic Structured Prompts",
+        "title": "OpenClaw 运行时与 Pydantic 结构化提示"
+      },
+      {
+        "source": "Lab1: Pythonenvironment,interpreter, firstprogram, basicinput/output",
+        "title": "Python 环境、解释器与第一个程序（基本输入输出）"
+      }
+    ]
+  }
+}

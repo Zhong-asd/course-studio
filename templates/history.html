@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}历史课堂{% endblock %}
+{% block content %}
+<h1>历史课堂</h1>
+<p class="note">重新打开已保存的课堂，继续练习或导出笔记。</p>
+<div class="stats-grid"><div class="stat-card"><span>已保存课堂</span><strong id="stat-lessons">—</strong></div><div class="stat-card"><span>累计作答次数</span><strong id="stat-attempts">—</strong></div><div class="stat-card"><span>已作答课堂平均最高正确率</span><strong id="stat-average">—</strong></div></div>
+<p id="history-status" class="status" role="status"></p><div id="history" class="history-grid"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadHistory(){
+  try {
+    const result=await get('/api/learn/lessons'); const area=$('history'); area.replaceChildren();
+    const attempted=result.lessons.filter(item=>item.attempt_count>0 && item.total_questions>0);
+    $('stat-lessons').textContent=String(result.lessons.length);
+    $('stat-attempts').textContent=String(result.lessons.reduce((sum,item)=>sum+item.attempt_count,0));
+    $('stat-average').textContent=attempted.length?Math.round(attempted.reduce((sum,item)=>sum+item.best_score/item.total_questions,0)/attempted.length*100)+'%':'—';
+    $('history-status').textContent=result.lessons.length?'':'还没有保存的课堂。';
+    for(const lesson of result.lessons){
+      const card=node('section','','panel history-card');
+      const score=lesson.attempt_count?`作答 ${lesson.attempt_count} 次 · 最高 ${lesson.best_score} / ${lesson.total_questions}`:'未作答';
+      const isDemo=typeof lesson.origin==='string' && lesson.origin.includes('内置');
+      const isAI=typeof lesson.origin==='string' && lesson.origin.includes('DeepSeek');
+      const meta=node('div','','history-meta');
+      const badge=node('span',isDemo?'内置示例':isAI?'AI 生成':'其他来源',isAI?'badge ai':'badge');
+      const date=new Date(lesson.created_at);
+      const dateText=Number.isNaN(date.getTime())?'时间未知':date.toLocaleString();
+      meta.append(badge,node('span',dateText,'note'));
+      const open=node('button','打开学习'), download=node('button','导出 Markdown','secondary');
+      const remove=node('button','删除','danger-button');
+      const status=node('p','','status'); status.setAttribute('role','status');
+      open.addEventListener('click',()=>{window.location.href='/?lesson='+encodeURIComponent(lesson.id);});
+      download.addEventListener('click',async()=>{
+        download.disabled=true; status.textContent='';
+        try { await downloadLesson(lesson.id); status.textContent='已开始下载。'; }
+        catch(error) { status.textContent=error.message; }
+        finally { download.disabled=false; }
+      });
+      remove.addEventListener('click',async()=>{
+        if(!window.confirm('确定删除这堂课堂及其作答记录吗？'))return;
+        remove.disabled=true;
+        try { await requestJson('/api/learn/lessons/'+encodeURIComponent(lesson.id),{method:'DELETE'}); await loadHistory(); }
+        catch(error) { status.textContent=error.message; remove.disabled=false; }
+      });
+      const actions=node('div','','history-actions'); actions.append(open,download,remove);
+      card.append(meta,node('h2',lesson.title),node('p',lesson.origin,'note'),node('p',score,lesson.attempt_count?'score-pill':'score-pill unanswered'),actions,status); area.appendChild(card);
+    }
+  } catch(error) { $('history-status').textContent=error.message; $('history-status').classList.add('error'); }
+}
+loadHistory();
+</script>
+{% endblock %}

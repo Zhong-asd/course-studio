@@ -1,0 +1,135 @@
+{
+  "course": "CPS3440",
+  "started": "2026-12-16T07:00:02.206005+00:00",
+  "model_config": "deepseek-chat",
+  "sha256": "1736ff89260d3962149a6f12c2b62603301b2a53b471f5073a61951dc708df6b",
+  "raw_candidates": [
+    {
+      "title": "算法的角色与计算基础回顾",
+      "source": "Unit 1 / Course Introduction:The role of algorithms incomputing and Foundations Areview"
+    },
+    {
+      "title": "递归函数、分治法与主定理",
+      "source": "Unit 2 / Recursive Functions.Divide-and-Conquer. TheMaster Theorem."
+    },
+    {
+      "title": "排序与查找回顾及基本数据结构回顾",
+      "source": "Unit 3 / Sorting andSearching Review.Elementary Data StructuresReview."
+    },
+    {
+      "title": "基本树与图算法回顾",
+      "source": "Unit 4 / Elementary Tree andGraph Algorithms Review"
+    },
+    {
+      "title": "归并排序、堆排序与快速排序回顾",
+      "source": "Unit 5 / Sorting andSearching: Mergesort,Heapsort, and QuicksortReview"
+    },
+    {
+      "title": "线性时间排序：计数排序、基数排序与桶排序",
+      "source": "Unit 6 / Sorting in LinearTime: Counting Sort, RadixSort, and Bucket Sort"
+    },
+    {
+      "title": "中位数与顺序统计量",
+      "source": "Unit 7 / Median and OrderStatistics"
+    },
+    {
+      "title": "动态规划的性质、策略、分析与局限性",
+      "source": "Unit 8 / DynamicProgramming. Propertiesand Strategy. Analysis.Limitations."
+    },
+    {
+      "title": "贪心算法与字符串匹配",
+      "source": "Unit 9 / DynamicProgramming. GreedyAlgorithms. String Matching"
+    },
+    {
+      "title": "图算法：图的数据结构、拓扑排序与强连通分量",
+      "source": "Unit 10 / Graph Algorithms.Data Structures for Graphs.Topological Sort. StronglyConnected Components."
+    },
+    {
+      "title": "最小生成树",
+      "source": "Unit 11 / Minimum SpanningTrees"
+    },
+    {
+      "title": "最短路径算法",
+      "source": "Unit 12 / Shortest PathsAlgorithms"
+    },
+    {
+      "title": "图算法：最小割",
+      "source": "Unit 13 / Graph Algorithms:Minimum Cuts"
+    },
+    {
+      "title": "图算法：最大流与二分图匹配",
+      "source": "Unit 14 / Graph Algorithms:Maximum Flows andBipartite Matching"
+    },
+    {
+      "title": "NP完全性",
+      "source": "Unit 15 / NP-Completeness"
+    }
+  ],
+  "seconds": 2.929,
+  "status": 200,
+  "output": {
+    "rejected": 0,
+    "topics": [
+      {
+        "source": "Unit 1 / Course Introduction:The role of algorithms incomputing and Foundations Areview",
+        "title": "算法的角色与计算基础回顾"
+      },
+      {
+        "source": "Unit 2 / Recursive Functions.Divide-and-Conquer. TheMaster Theorem.",
+        "title": "递归函数、分治法与主定理"
+      },
+      {
+        "source": "Unit 3 / Sorting andSearching Review.Elementary Data StructuresReview.",
+        "title": "排序与查找回顾及基本数据结构回顾"
+      },
+      {
+        "source": "Unit 4 / Elementary Tree andGraph Algorithms Review",
+        "title": "基本树与图算法回顾"
+      },
+      {
+        "source": "Unit 5 / Sorting andSearching: Mergesort,Heapsort, and QuicksortReview",
+        "title": "归并排序、堆排序与快速排序回顾"
+      },
+      {
+        "source": "Unit 6 / Sorting in LinearTime: Counting Sort, RadixSort, and Bucket Sort",
+        "title": "线性时间排序：计数排序、基数排序与桶排序"
+      },
+      {
+        "source": "Unit 7 / Median and OrderStatistics",
+        "title": "中位数与顺序统计量"
+      },
+      {
+        "source": "Unit 8 / DynamicProgramming. Propertiesand Strategy. Analysis.Limitations.",
+        "title": "动态规划的性质、策略、分析与局限性"
+      },
+      {
+        "source": "Unit 9 / DynamicProgramming. GreedyAlgorithms. String Matching",
+        "title": "贪心算法与字符串匹配"
+      },
+      {
+        "source": "Unit 10 / Graph Algorithms.Data Structures for Graphs.Topological Sort. StronglyConnected Components.",
+        "title": "图算法：图的数据结构、拓扑排序与强连通分量"
+      },
+      {
+        "source": "Unit 11 / Minimum SpanningTrees",
+        "title": "最小生成树"
+      },
+      {
+        "source": "Unit 12 / Shortest PathsAlgorithms",
+        "title": "最短路径算法"
+      },
+      {
+        "source": "Unit 13 / Graph Algorithms:Minimum Cuts",
+        "title": "图算法：最小割"
+      },
+      {
+        "source": "Unit 14 / Graph Algorithms:Maximum Flows andBipartite Matching",
+        "title": "图算法：最大流与二分图匹配"
+      },
+      {
+        "source": "Unit 15 / NP-Completeness",
+        "title": "NP完全性"
+      }
+    ]
+  }
+}

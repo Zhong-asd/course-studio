@@ -1,0 +1,155 @@
+{
+  "course": "MATH2526",
+  "started": "2026-12-16T07:00:09.425821+00:00",
+  "model_config": "deepseek-chat",
+  "sha256": "e67280436af18ea9f053fe1f7bb6f14b6a389e24cf42c87a021c8dddb2bd2cad",
+  "raw_candidates": [
+    {
+      "title": "统计科学、统计应用类型与统计学基本要素",
+      "source": "The Science of Statistics; Types ofStatistical Applications; FundamentalElements of Statistics"
+    },
+    {
+      "title": "数据类型、数据收集与抽样问题",
+      "source": "Types ofData; Collecting Data and SamplingIssues"
+    },
+    {
+      "title": "批判性思维与伦理中的统计学",
+      "source": "Statistics in Critical Thinking andEthics"
+    },
+    {
+      "title": "定性数据与定量数据的图形方法",
+      "source": "Qualitative Data;Graphical Methods for Quantitative Data"
+    },
+    {
+      "title": "集中趋势的数值度量",
+      "source": "Numerical Measures of Central Tendency"
+    },
+    {
+      "title": "变异性的数值度量",
+      "source": "Numerical Measures ofVariability"
+    },
+    {
+      "title": "用均值和标准差描述数据",
+      "source": "Using the Mean and StandardDeviation to Describe Data"
+    },
+    {
+      "title": "相对位置的数值度量",
+      "source": "Numerical Measures ofRelative Standing"
+    },
+    {
+      "title": "异常值检测：箱线图与z分数",
+      "source": "Methods for DetectingOutliers: Box Plots and z-Scores"
+    },
+    {
+      "title": "概率：事件、样本空间与概率",
+      "source": "Events, Sample Spaces,and Probability"
+    },
+    {
+      "title": "并集、交集与互补事件",
+      "source": "Unions and Intersection;Complementary Events"
+    },
+    {
+      "title": "加法规则与互斥事件",
+      "source": "The Additive Rule and Mutually Exclusive Events"
+    },
+    {
+      "title": "离散随机变量及其概率分布",
+      "source": "Two Types of Random Variables, Probability Distributions for Discrete Random Variables"
+    },
+    {
+      "title": "离散随机变量的期望值",
+      "source": "Expected Values of Discrete Random Variables"
+    },
+    {
+      "title": "连续概率分布、均匀分布与正态分布",
+      "source": "Continuous Probability Distributions, The Uniform Distribution, The Normal Distribution"
+    },
+    {
+      "title": "抽样分布的概念、无偏性与最小方差",
+      "source": "The Concept of a Sampling Distribution, Properties of Sampling Distributions: Unbiasedness and Minimum Variance"
+    },
+    {
+      "title": "样本均值的抽样分布与中心极限定理",
+      "source": "The Sampling Distribution of x and the Central Limit Theorem"
+    },
+    {
+      "title": "样本比例的抽样分布",
+      "source": "The Sampling Distribution ofthe Sample Proportion"
+    },
+    {
+      "title": "目标参数的识别与估计",
+      "source": "Identifying and Estimating the Target Parameter"
+    },
+    {
+      "title": "总体均值的置信区间：正态(z)统计量与t统计量",
+      "source": "Confidence Interval for a Population Mean: Normal (z) Statistic"
+    }
+  ],
+  "seconds": 3.007,
+  "status": 200,
+  "output": {
+    "rejected": 5,
+    "topics": [
+      {
+        "source": "The Science of Statistics; Types ofStatistical Applications; FundamentalElements of Statistics",
+        "title": "统计科学、统计应用类型与统计学基本要素"
+      },
+      {
+        "source": "Types ofData; Collecting Data and SamplingIssues",
+        "title": "数据类型、数据收集与抽样问题"
+      },
+      {
+        "source": "Statistics in Critical Thinking andEthics",
+        "title": "批判性思维与伦理中的统计学"
+      },
+      {
+        "source": "Qualitative Data;Graphical Methods for Quantitative Data",
+        "title": "定性数据与定量数据的图形方法"
+      },
+      {
+        "source": "Numerical Measures of Central Tendency",
+        "title": "集中趋势的数值度量"
+      },
+      {
+        "source": "Numerical Measures ofVariability",
+        "title": "变异性的数值度量"
+      },
+      {
+        "source": "Using the Mean and StandardDeviation to Describe Data",
+        "title": "用均值和标准差描述数据"
+      },
+      {
+        "source": "Numerical Measures ofRelative Standing",
+        "title": "相对位置的数值度量"
+      },
+      {
+        "source": "Methods for DetectingOutliers: Box Plots and z-Scores",
+        "title": "异常值检测：箱线图与z分数"
+      },
+      {
+        "source": "Events, Sample Spaces,and Probability",
+        "title": "概率：事件、样本空间与概率"
+      },
+      {
+        "source": "Unions and Intersection;Complementary Events",
+        "title": "并集、交集与互补事件"
+      },
+      {
+        "source": "The Additive Rule and Mutually Exclusive Events",
+        "title": "加法规则与互斥事件"
+      },
+      {
+        "source": "Two Types of Random Variables, Probability Distributions for Discrete Random Variables",
+        "title": "离散随机变量及其概率分布"
+      },
+      {
+        "source": "Continuous Probability Distributions, The Uniform Distribution, The Normal Distribution",
+        "title": "连续概率分布、均匀分布与正态分布"
+      },
+      {
+        "source": "The Sampling Distribution ofthe Sample Proportion",
+        "title": "样本比例的抽样分布"
+      }
+    ]
+  }
+}

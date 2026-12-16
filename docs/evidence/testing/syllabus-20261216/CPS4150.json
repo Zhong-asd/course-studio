@@ -1,0 +1,67 @@
+{
+  "course": "CPS4150",
+  "started": "2026-12-16T07:00:05.137554+00:00",
+  "model_config": "deepseek-chat",
+  "sha256": "cdae66e21d9a6f3d22753f7e134357031830e106e10edb52c14e66e621321279",
+  "raw_candidates": [
+    {
+      "title": "计算机系统导论",
+      "source": "Introduction to Computer Systems"
+    },
+    {
+      "title": "计算机系统之旅（信息是位+上下文、程序编译、处理器读写指令、系统硬件组织、运行hello程序）",
+      "source": "1.1 Information Is Bits + Context ... 1.4.2 Running the hello Program"
+    },
+    {
+      "title": "缓存与存储层次结构",
+      "source": "1.5 Caches Matter 1.6 Storage Devices Form a Hierarchy"
+    },
+    {
+      "title": "操作系统管理硬件（进程、线程、虚拟内存、文件）",
+      "source": "1.7 The Operating System Manages the Hardware 1.7.1 Processes 1.7.2 Threads 1.7.3 Virtual Memory 1.7.4 Files"
+    },
+    {
+      "title": "信息的表示与操作",
+      "source": "Representing & Manipulating Information"
+    },
+    {
+      "title": "信息存储（十六进制表示、数据大小、寻址与字节序、字符串与代码表示）",
+      "source": "2.1.1 Hexadecimal Notation 2.1.2 Data Sizes 2.1.3 Addressing and Byte Ordering 2.1.4 Representing Strings 2.1.5 Representing Code"
+    },
+    {
+      "title": "布尔代数与C语言位级/逻辑/移位运算",
+      "source": "2.1.6 Introduction to Boolean Algebra 2.1.7 Bit-Level Operations in C 2.1.8 Logical Operations in C 2.1.9 Shift Operations in C"
+    },
+    {
+      "title": "整数表示（无符号编码、补码、有符号与无符号转换、扩展与截断）",
+      "source": "2.2 Integer Representations 2.2.2 Unsigned Encodings 2.2.3 Two's-Complement 2.2.4 Conversions between Signed and Unsigned 2.2.6 Expanding the Bit Representation of a Number 2.2.7 Truncating Numbers"
+    },
+    {
+      "title": "整数运算（乘法、除以2的幂）",
+      "source": "2.3 Integer Multiplication 2.3.5 Two's-Complement Multiplication 2.3.6 Multiplying by Constants 2.3.7 Dividing by Powers of 2"
+    },
+    {
+      "title": "浮点数表示与运算（IEEE表示、舍入、C语言浮点）",
+      "source": "2.4 Floating Point 2.4.1 Fractional Binary Numbers 2.4.2 IEEE Floating-Point Representation 2.4.4 Rounding 2.4.5 Floating-Point Operations 2.4.6 Floating Point in C"
+    },
+    {
+      "title": "程序的机器级表示（程序编码、数据格式、访问信息、栈操作）",
+      "source": "Machine-Level Representation of Programs Part 1 3.2 Program Encodings 3.3 Data Formats 3.4 Accessing Information 3.4.4 Pushing and Popping Stack Data"
+    },
+    {
+      "title": "算术与逻辑操作（有效地址加载、一元/二元运算、移位）",
+      "source": "3.5 Arithmetic and Logical Operations 3.5.1 Load Effective Address 3.5.2 Unary and Binary Operations 3.5.3 Shift Operations"
+    }
+  ],
+  "seconds": 4.286,
+  "status": 200,
+  "output": {
+    "rejected": 11,
+    "topics": [
+      {
+        "source": "1.5 Caches Matter 1.6 Storage Devices Form a Hierarchy",
+        "title": "缓存与存储层次结构"
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "course": "BIO1300",
+  "started": "2026-12-16T07:00:12.434567+00:00",
+  "model_config": "deepseek-chat",
+  "sha256": "1def448149260aac322ae372573ddf0ab5b57341fa79840f5c85cb66d687e67b",
+  "raw_candidates": [
+    {
+      "title": "生物学及其主题",
+      "source": "Biology and its Themes"
+    },
+    {
+      "title": "生命的化学背景",
+      "source": "The Chemical Context of Life"
+    },
+    {
+      "title": "水的化学",
+      "source": "Chemistry of water"
+    },
+    {
+      "title": "碳与生命",
+      "source": "Carbon and life"
+    },
+    {
+      "title": "生物大分子",
+      "source": "Large BiologicalMolecules"
+    },
+    {
+      "title": "细胞概览",
+      "source": "A Tour of the Cell"
+    },
+    {
+      "title": "细胞膜结构",
+      "source": "Membrane Structure"
+    },
+    {
+      "title": "代谢",
+      "source": "Metabolism"
+    },
+    {
+      "title": "细胞呼吸",
+      "source": "Cellular respiration"
+    },
+    {
+      "title": "光合作用",
+      "source": "Photosynthesis"
+    },
+    {
+      "title": "细胞通讯",
+      "source": "Cell communication"
+    },
+    {
+      "title": "细胞周期",
+      "source": "Cell cycle"
+    },
+    {
+      "title": "减数分裂",
+      "source": "Meiosis"
+    },
+    {
+      "title": "遗传的染色体基础",
+      "source": "Chromosomal basis of inheritance"
+    },
+    {
+      "title": "遗传的分子基础",
+      "source": "Molecular basis of inheritance"
+    },
+    {
+      "title": "基因表达",
+      "source": "Gene expression"
+    }
+  ],
+  "seconds": 0.913,
+  "status": 200,
+  "output": {
+    "rejected": 1,
+    "topics": [
+      {
+        "source": "Biology and its Themes",
+        "title": "生物学及其主题"
+      },
+      {
+        "source": "The Chemical Context of Life",
+        "title": "生命的化学背景"
+      },
+      {
+        "source": "Chemistry of water",
+        "title": "水的化学"
+      },
+      {
+        "source": "Carbon and life",
+        "title": "碳与生命"
+      },
+      {
+        "source": "Large BiologicalMolecules",
+        "title": "生物大分子"
+      },
+      {
+        "source": "A Tour of the Cell",
+        "title": "细胞概览"
+      },
+      {
+        "source": "Membrane Structure",
+        "title": "细胞膜结构"
+      },
+      {
+        "source": "Metabolism",
+        "title": "代谢"
+      },
+      {
+        "source": "Cellular respiration",
+        "title": "细胞呼吸"
+      },
+      {
+        "source": "Photosynthesis",
+        "title": "光合作用"
+      },
+      {
+        "source": "Cell communication",
+        "title": "细胞通讯"
+      },
+      {
+        "source": "Meiosis",
+        "title": "减数分裂"
+      },
+      {
+        "source": "Chromosomal basis of inheritance",
+        "title": "遗传的染色体基础"
+      },
+      {
+        "source": "Molecular basis of inheritance",
+        "title": "遗传的分子基础"
+      },
+      {
+        "source": "Gene expression",
+        "title": "基因表达"
+      }
+    ]
+  }
+}

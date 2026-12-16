@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}交互实验室{% endblock %}
+{% block content %}
+<h1>交互实验室</h1>
+<p class="note">固定教学演示。Python 计算每一步，浏览器负责播放；不会执行 AI 生成的代码。</p>
+<div class="lab-layout"><section class="panel lab-controls"><div class="eyebrow">01 / 演示设置</div><h2>选择执行过程</h2>
+<label for="kind">演示类型</label><select id="kind"><option value="loop">循环累加：1 + … + n</option><option value="recursion">递归调用：factorial(n)</option></select><label for="n">参数 n（1–8）</label><input id="n" type="number" min="1" max="8" value="3" style="width:100px"><button id="trace-button">重置演示</button>
+<div class="code-block"><div class="code-header">PYTHON / 示例代码</div><div id="trace-code" class="code-lines"></div></div><p id="trace-status" class="status" role="status"></p></section>
+<section class="panel stage"><div class="eyebrow">02 / 执行舞台</div><h2>逐步观察</h2>
+<div class="progress-track" role="progressbar" aria-label="执行进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progress-fill" class="progress-fill"></div></div>
+<p id="step-label" class="step-label" aria-live="polite">正在加载演示…</p><div id="trace" class="trace"></div>
+<div class="metric-card"><span>当前结果</span><strong id="trace-value">—</strong></div>
+<div class="stage-actions"><button id="previous" class="secondary">上一步</button><button id="next">下一步</button><button id="play" class="secondary" aria-pressed="false">自动播放</button><span id="step-count" class="note"></span></div></section></div>
+{% endblock %}
+{% block scripts %}
+<script>
+let steps=[], step=0, traceKind='loop', timer=null, requestNumber=0;
+function stopPlayback(){ if(timer!==null) clearInterval(timer); timer=null; $('play').textContent='自动播放'; $('play').setAttribute('aria-pressed','false'); }
+function showStep(){
+  const current=steps[step]; if(!current)return;
+  for(const [index,line] of [...$('trace-code').children].entries()) line.classList.toggle('active',index+1===current.line);
+  $('step-label').textContent=current.label;
+  const percent=Math.round((step+1)/steps.length*100); $('progress-fill').style.width=percent+'%'; $('progress').setAttribute('aria-valuenow',String(percent));
+  $('trace').replaceChildren(node('p',traceKind==='recursion'?'调用栈（栈顶在上）':'已遍历元素','trace-title'));
+  const items=node('div','',traceKind==='recursion'?'stack-frames':'trace-items');
+  for(const entry of current.stack) items.appendChild(node(traceKind==='recursion'?'div':'span',String(entry),traceKind==='recursion'?'stack-frame':'chip'));
+  if(!current.stack.length) items.appendChild(node('p',traceKind==='recursion'?'调用栈为空':'尚未遍历元素','note'));
+  $('trace').appendChild(items); $('trace-value').textContent=current.value===null?'—':String(current.value);
+  $('step-count').textContent=`第 ${step+1} / ${steps.length} 步`; $('previous').disabled=step===0; $('next').disabled=step===steps.length-1; $('play').disabled=step===steps.length-1;
+  if(step===steps.length-1) stopPlayback();
+}
+async function resetTrace(){
+  stopPlayback(); const requestId=++requestNumber;
+  const kind=$('kind').value,n=Number($('n').value);
+  const result=await post('/api/learn/trace',{kind,n}); if(requestId!==requestNumber)return; steps=result.steps; step=0; traceKind=kind;
+  const code=kind==='loop'?`total = 0\nfor i in range(1, ${n+1}):\n    total = total + i\nprint(total)`:`def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nfactorial(${n})`;
+  $('trace-code').replaceChildren(...code.split('\n').map((text,index)=>{ const line=node('div','','code-line'); line.append(node('span',String(index+1),'line-number'),node('span',text || ' ','line-text')); return line; }));
+  showStep();
+}
+$('trace-button').addEventListener('click',()=>action('trace-button','trace-status',resetTrace));
+$('next').addEventListener('click',()=>{if(step<steps.length-1){step++;showStep();}});
+$('previous').addEventListener('click',()=>{if(step>0){step--;showStep();}});
+$('play').addEventListener('click',()=>{ if(timer!==null){stopPlayback();return;} if(step>=steps.length-1)return; $('play').textContent='暂停'; $('play').setAttribute('aria-pressed','true'); timer=setInterval(()=>{if(step<steps.length-1){step++;showStep();}else stopPlayback();},800); });
+for(const id of ['kind','n']) { $(id).addEventListener('input',stopPlayback); $(id).addEventListener('change',()=>action('trace-button','trace-status',resetTrace)); }
+resetTrace().catch(error=>{$('trace-status').textContent=error.message;});
+</script>
+{% endblock %}

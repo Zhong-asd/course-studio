@@ -1,0 +1,586 @@
+{
+  "CPS3320": [
+    {
+      "targets": [],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        2
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        3,
+        4,
+        5
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        6
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        7,
+        8
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        9
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        9
+      ],
+      "relevant": true,
+      "supported": false
+    },
+    {
+      "targets": [
+        10
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        11
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        12
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        13
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        14
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        15
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        16
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        17,
+        18
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [],
+      "relevant": false,
+      "supported": null
+    },
+    {
+      "targets": [
+        1
+      ],
+      "relevant": true,
+      "supported": true
+    }
+  ],
+  "CPS3440": [
+    {
+      "targets": [
+        1
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        2
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        3
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        4
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        5
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        6
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        7
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        8
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        9,
+        10
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        11,
+        12,
+        13
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        14
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        15
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        16
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        17,
+        18
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        19
+      ],
+      "relevant": true,
+      "supported": true
+    }
+  ],
+  "CPS4150": [
+    {
+      "targets": [
+        1
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        5,
+        6
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        7
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        8,
+        9,
+        10
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        11,
+        12
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        13,
+        14
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        15
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        16
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        17,
+        18,
+        19
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        12,
+        20
+      ],
+      "relevant": true,
+      "supported": null
+    }
+  ],
+  "MATH2526": [
+    {
+      "targets": [
+        1
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        2
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        3
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        4
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        5
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        6
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        6
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        7
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        7
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        8
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        9
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        9
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        10
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        11
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        12
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        13
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        13,
+        14
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        13
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        15
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        15,
+        16
+      ],
+      "relevant": true,
+      "supported": null
+    }
+  ],
+  "BIO1300": [
+    {
+      "targets": [
+        1
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        2
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        3
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        4
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        5
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        6
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        7
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        8
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        9
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        10
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        11
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        12
+      ],
+      "relevant": true,
+      "supported": null
+    },
+    {
+      "targets": [
+        13
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        14
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        15
+      ],
+      "relevant": true,
+      "supported": true
+    },
+    {
+      "targets": [
+        16
+      ],
+      "relevant": true,
+      "supported": true
+    }
+  ]
+}

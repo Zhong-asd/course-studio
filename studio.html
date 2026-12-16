@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}课程讲解{% endblock %}
+{% block content %}
+<h1>让课程里的难点，变成看得懂的过程。</h1>
+<div class="layout"><aside>
+<section class="panel"><div class="eyebrow">01 / 课程材料</div><h2>这门课学什么？</h2>
+<p class="note">上传外部工具转换后的 Markdown，或粘贴 syllabus、课件笔记。PDF 转换在项目外完成。</p>
+<label for="file" class="upload-box">选择课程材料<span>支持 Markdown 或文本文件，最大 500 KB</span><input id="file" type="file" accept=".md,.txt"></label>
+<label for="material">课程材料</label><textarea id="material" rows="8" placeholder="例如：Chapter 6 Functions" spellcheck="false" autocomplete="off"></textarea>
+<div class="sample-actions"><button id="sample-loops" class="secondary" type="button">载入循环笔记样本</button><button id="sample-syllabus" class="secondary" type="button">载入 CS101 大纲样本</button></div>
+<div class="privacy-row">
+  <button class="secondary" id="privacy-button" type="button">一键脱敏</button>
+  <span>本机处理，不调用 AI</span>
+</div>
+<p class="note">两项 AI 功能都会先打开预览。确认后才会将预览内容发送至 DeepSeek。仅有大纲时，讲解属于补充知识。</p>
+<button id="topics-button">AI 整理课程主题</button><p id="topics-status" class="status" role="status"></p><div id="topics"></div></section>
+</aside>
+<div class="studio-main">
+<section class="panel"><div class="eyebrow">02 / 知识讲解</div><h2>你想弄懂什么？</h2>
+<label for="topic">知识点（可直接填写）</label><input id="topic" type="text" maxlength="150" value="Python for 循环中的变量变化">
+<label for="question">你卡在哪里？</label><textarea id="question" rows="2" maxlength="1000" placeholder="例如：为什么 total 要在循环前初始化？"></textarea>
+<button id="lesson-button">生成讲解与小测</button><p id="lesson-status" class="status" role="status"></p>
+</section>
+<section class="panel demo-panel" aria-labelledby="demo-title">
+  <div class="demo-heading">
+    <h2 id="demo-title">先体验一堂示例课</h2>
+    <span class="note">无需 API 密钥</span>
+  </div>
+  <div class="demo-list">
+    <button id="demo-button" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a7 7 0 0 1 7-7h8m-3-3 3 3-3 3M20 13a7 7 0 0 1-7 7H5m3-3-3 3 3 3"/></svg>
+      <strong>循环示例</strong><span>观察变量逐步累加</span>
+    </button>
+    <button id="demo-recursion" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+      <strong>递归示例</strong><span>跟踪函数调用与返回</span>
+    </button>
+    <button id="demo-dict" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H8a3 3 0 0 0-3 3v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1M15 3h1a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a3 3 0 0 1-3 3h-1"/></svg>
+      <strong>字典示例</strong><span>统计元素出现次数</span>
+    </button>
+  </div>
+</section>
+<section id="lesson" class="panel"></section>
+</div></div>
+<dialog id="review" aria-labelledby="review-title" aria-describedby="review-hint">
+  <div class="eyebrow">本机隐私检查</div>
+  <h2 id="review-title">核对课程材料</h2>
+  <p id="review-summary" role="status"></p>
+  <p class="note" id="review-hint">规则可能漏掉无标签姓名、地址和特殊格式。请阅读并直接修改下方内容，尤其注意联系方式和个人信息。</p>
+  <div id="review-fields"></div>
+  <p class="status" id="review-status" role="status"></p>
+  <div class="review-actions">
+    <button id="review-cancel" class="secondary" type="button">取消</button>
+    <button id="review-accept" type="button" disabled>确认并应用</button>
+  </div>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='privacy.js') }}"></script>
+<script>
+$('material').addEventListener('input', () => $('topics').replaceChildren());
+$('file').addEventListener('change', async event => {
+  const file = event.target.files[0]; if (!file) return;
+  if (file.size > 500000) { $('topics-status').textContent = '文件过大，请选取相关章节。'; return; }
+  try { $('material').value = await file.text(); $('topics').replaceChildren(); }
+  catch { $('topics-status').textContent = '文件读取失败，请重试。'; }
+});
+function showTopics(result) {
+  $('topics').replaceChildren();
+  if (!result.topics.length) $('topics').appendChild(node('p','未找到有原文依据的主题，可手动填写知识点。','note'));
+  for (const topic of result.topics) {
+    const button = node('button',topic.title,'topic'); button.addEventListener('click',()=>{$('topic').value=topic.title; $('topic').focus();});
+    $('topics').append(button,node('p','材料引用：'+topic.source,'source'));
+  }
+  $('topics').appendChild(node('p',`已过滤 ${result.rejected} 条考核安排、格式异常或引用不匹配的候选。表格引用可能合并断行，请核对原意。`,'note'));
+}
+$('privacy-button').onclick = () => reviewBeforeSending('local');
+$('topics-button').onclick = () => reviewBeforeSending('topics');
+$('lesson-button').onclick = () => reviewBeforeSending('lesson');
+for(const [id,name] of [['sample-loops','sample_python_loops.md'],['sample-syllabus','sample_syllabus_cs101.md']]) {
+  $(id).addEventListener('click',()=>action(id,'topics-status',async()=>{ const result=await get('/api/learn/samples/'+encodeURIComponent(name)); $('material').value=result.content; $('topics').replaceChildren(); }));
+}
+for(const [id,topic_key] of [['demo-button','loop'],['demo-recursion','recursion'],['demo-dict','dict']]) {
+  $(id).addEventListener('click',()=>action(id,'lesson-status',async()=>showLesson(await post('/api/learn/demo',{topic_key}))));
+}
+function showLesson(lesson) {
+  const area=$('lesson'); area.replaceChildren(node('h2',lesson.title),node('p',lesson.origin,'note'));
+  const exportButton=node('button','导出 Markdown 笔记','secondary'), exportStatus=node('p','','status');
+  exportStatus.setAttribute('role','status');
+  exportButton.addEventListener('click',async()=>{
+    exportButton.disabled=true; exportStatus.textContent='';
+    try { await downloadLesson(lesson.id); exportStatus.textContent='已开始下载。'; }
+    catch(error) { exportStatus.textContent=error.message; }
+    finally { exportButton.disabled=false; }
+  });
+  area.append(exportButton,exportStatus);
+  area.append(node('h3','循序渐进'),node('p',lesson.explanation,'text'));
+  const code=node('div','','code-block'); code.append(node('div','代码示例与预期结果','code-header'),node('pre',lesson.example,'text')); area.appendChild(code);
+  const tip=node('div','','tip-card'); tip.append(node('h3','容易踩的坑'),node('p',lesson.pitfall,'text')); area.appendChild(tip);
+  const form=document.createElement('form'); form.className='quiz'; form.appendChild(node('h3','检查一下理解'));
+  lesson.questions.forEach((question,i)=>{
+    const card=node('div','','question-card'); card.appendChild(node('p',`${i+1}. ${question.prompt}`));
+    question.options.forEach((option,j)=>{
+      const label=node('label',`${String.fromCharCode(65+j)}. ${option}`),radio=document.createElement('input');
+      radio.type='radio'; radio.name='q'+i; radio.value=j; radio.required=true; label.prepend(radio); card.appendChild(label);
+    });
+    form.appendChild(card);
+  });
+  const button=node('button','提交答案并查看解释'); button.type='submit';
+  const feedback=node('div',''); feedback.setAttribute('role','status'); form.append(button,feedback);
+  form.addEventListener('submit',async event=>{
+    event.preventDefault(); button.disabled=true;
+    try {
+      const answers=lesson.questions.map((q,i)=>Number(new FormData(form).get('q'+i)));
+      const result=await post('/api/learn/quiz',{id:lesson.id,answers}); feedback.replaceChildren(node('div',`答对 ${result.score} / ${result.total}`,'score-card'));
+      result.feedback.forEach((item,i)=>feedback.appendChild(node('p',`第 ${i+1} 题：${item.passed?'正确':'需要再想想'}。答案为 ${String.fromCharCode(65+item.correct)}。${item.explanation}`,item.passed?'feedback':'feedback incorrect')));
+    } catch(error) { feedback.textContent=error.message; } finally { button.disabled=false; }
+  }); area.appendChild(form);
+  area.scrollIntoView({block:'start'});
+}
+const lessonId = new URLSearchParams(window.location.search).get('lesson');
+if (lessonId) get('/api/learn/lessons/' + encodeURIComponent(lessonId)).then(lesson=>{showLesson(lesson); $('lesson-status').textContent='已打开历史课堂。';}).catch(error=>{$('lesson-status').textContent=error.message; $('lesson-status').classList.add('error');});
+</script>
+{% endblock %}
